@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-brand-01: #330634;
+  --color-brand-02: #9d17a0;
+  --color-brand-03: #dcbffb;
+  --color-brand-04: #f893fa;
+  --color-brand-05: #e9aa7c;
+  --color-brand-06: #f1efed;
+  --font-inter: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Newsreader, ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-rise: rise .7s cubic-bezier(.2,.7,.2,1) both;
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-stone-50);
+  color: var(--color-stone-800);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+.h-display { font-family: var(--font-serif); letter-spacing: -0.03em; font-weight: 400; line-height: 1; }
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / .045) 1px, transparent 1px);
+  background-size: 62px 62px;
+}
+.dots {
+  background-image: radial-gradient(rgb(51 6 52 / .22) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
